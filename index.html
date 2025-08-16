@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Friends Network</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Supabase JS (v2) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/supabase.min.js"></script>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <main id="login-screen" class="center-screen">
+    <div class="card login-card">
+      <h2 class="brand">Friends Network</h2>
+      <input id="email" type="email" placeholder="Email" autocomplete="username" />
+      <div class="password-row">
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
+        <i id="toggle-password" class="fa fa-eye"></i>
+      </div>
+      <p id="caps-warning" class="muted hidden">Caps Lock is ON</p>
+      <button id="login-btn" class="primary">Login</button>
+      <p id="login-error" class="error"></p>
+      <p class="muted small">This site is private — use the account provided by the admin.</p>
+    </div>
+  </main>
+
+  <!-- DASHBOARD -->
+  <div id="app" class="app hidden">
+    <!-- left sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h3 id="sidebar-brand">Friends</h3>
+        <div id="user-welcome" class="muted small">Welcome</div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="tab-posts"><i class="fa fa-home"></i><span>Posts</span></button>
+        <button class="nav-btn" data-tab="tab-journal"><i class="fa fa-book"></i><span>Journal</span></button>
+        <button class="nav-btn" data-tab="tab-games"><i class="fa fa-gamepad"></i><span>Games</span></button>
+        <button class="nav-btn" data-tab="tab-gallery"><i class="fa fa-image"></i><span>Gallery</span></button>
+        <button class="nav-btn" data-tab="tab-credits"><i class="fa fa-coins"></i><span>Credits</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button id="logout-btn" class="danger small">Logout</button>
+      </div>
+    </aside>
+
+    <!-- main area -->
+    <section class="main">
+      <header class="topbar">
+        <div id="top-welcome">Welcome</div>
+        <div class="top-actions">
+          <button id="refresh-btn" title="Refresh posts"><i class="fa fa-sync"></i></button>
+          <button id="filter-open-btn" title="Filters"><i class="fa fa-filter"></i></button>
+        </div>
+      </header>
+
+      <!-- filter panel -->
+      <div id="filter-panel" class="panel hidden">
+        <label>Filter by user: <input id="filter-user" placeholder="username or email" /></label>
+        <label>Filter by type:
+          <select id="filter-type">
+            <option value="">All</option>
+            <option value="text">Text</option>
+            <option value="media">Media</option>
+            <option value="poll">Poll</option>
+          </select>
+        </label>
+        <label>Sort:
+          <select id="filter-sort">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+          </select>
+        </label>
+        <button id="apply-filters" class="primary small">Apply</button>
+      </div>
+
+      <!-- content area -->
+      <div class="content">
+        <!-- POSTS TAB -->
+        <section id="tab-posts" class="tab-content">
+          <div class="subtabs">
+            <button class="subtab active" data-filter="recent">Recent</button>
+            <button class="subtab" data-filter="all">All</button>
+            <button class="subtab" data-filter="mine">Your Posts</button>
+          </div>
+
+          <div id="posts-area">
+            <!-- posts will be inserted here -->
+          </div>
+
+        </section>
+
+        <!-- Placeholder tabs -->
+        <section id="tab-journal" class="tab-content hidden">Public Journal (coming)</section>
+        <section id="tab-games" class="tab-content hidden">Games (coming)</section>
+        <section id="tab-gallery" class="tab-content hidden">Gallery Capsule (coming)</section>
+        <section id="tab-credits" class="tab-content hidden">Credits (coming)</section>
+      </div>
+
+      <!-- Sticky post bar at bottom of posts tab -->
+      <div id="post-bar" class="post-bar">
+        <div id="post-prompt" class="post-prompt">Post something... <i class="fa fa-plus"></i></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Post dialog (hidden) -->
+  <div id="post-dialog" class="dialog hidden" role="dialog" aria-modal="true">
+    <div class="dialog-card">
+      <h3>Create post</h3>
+
+      <label>Post type:
+        <select id="new-post-type">
+          <option value="text">Text</option>
+          <option value="media">Media</option>
+          <option value="poll">Poll</option>
+        </select>
+      </label>
+
+      <div id="new-post-text-area">
+        <textarea id="new-post-text" placeholder="Write something..."></textarea>
+      </div>
+
+      <div id="new-post-media-area" class="hidden">
+        <input id="new-post-media" type="file" accept="image/*,video/*,audio/*" />
+        <small class="muted">Uploaded files will be stored in Supabase storage (media bucket).</small>
+      </div>
+
+      <div id="new-post-poll-area" class="hidden">
+        <label>Options (one per line):</label>
+        <textarea id="new-post-poll-options" placeholder="Option 1\nOption 2\nOption 3"></textarea>
+        <label>Expiry (optional): <input id="new-post-poll-expiry" type="datetime-local" /></label>
+        <label><input id="new-post-poll-multi" type="checkbox" /> Allow multiple choices</label>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="post-cancel" class="small">Cancel</button>
+        <button id="post-submit" class="primary small">Post</button>
+      </div>
+      <p id="post-error" class="error"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
